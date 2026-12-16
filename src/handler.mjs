@@ -3,7 +3,7 @@ import { listDatasets, readDataset, writeDataset } from "./engine.mjs";
 
 const MAX_BODY = 900 * 1024;
 const WINDOW_MS = 60_000;
-const MAX_WRITES_PER_WINDOW = 12;
+const MAX_WRITES_PER_WINDOW = 60;
 const writes = new Map();
 
 function send(res, status, payload) {
