@@ -33,7 +33,7 @@ The repository is designed to support the **ARIFI-RAZZAQ-LIBRARY** and **Nexora 
 
 ## 02 · Architecture
 
-![Nexora data lifecycle](assets/nexora-data-flow.png)
+![Nexora data lifecycle](assets/nexora-data-flow.svg)
 
 The lifecycle is intentionally explicit:
 
@@ -179,7 +179,7 @@ This is **versioned file storage**, not automatic point-in-time database backup.
 
 ## 09 · Integration pattern
 
-![Nexora architecture concept](assets/nexora-architecture.png)
+![Nexora architecture concept](assets/nexora-architecture.svg)
 
 Recommended integration:
 
@@ -200,7 +200,7 @@ Do not describe this repository as a production transactional database. It is a 
 
 The visual assets in `assets/` are conceptual illustrations of the proposed system. They are not screenshots of a deployed dashboard or proof that every integration is live. Product screenshots should replace or supplement these illustrations only after the corresponding interface exists.
 
-![Nexora documentation preview concept](assets/nexora-readme-preview.png)
+![Nexora documentation preview concept](assets/nexora-readme-preview.svg)
 
 ## 12 · Roadmap
 
