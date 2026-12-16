@@ -9,9 +9,12 @@
   },
   "scripts": {
     "validate": "node scripts/validate-database.mjs",
-    "validate:strict": "node scripts/validate-database.mjs --strict"
+    "validate:strict": "node scripts/validate-database.mjs --strict",
+    "start": "node src/server.mjs",
+    "test": "node --test",
+    "dev": "node --watch src/server.mjs"
   },
-  "devDependencies": {
+  "dependencies": {
     "ajv": "^8.17.1",
     "ajv-formats": "^3.0.1"
   }
