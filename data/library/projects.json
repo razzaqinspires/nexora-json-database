@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-12-16T00:00:00.000Z",
+  "items": [
+    {
+      "id": "whiskay-rpg",
+      "name": "Whiskay RPG",
+      "category": "game",
+      "status": "development",
+      "description": "Open-world RPG companion project."
+    },
+    {
+      "id": "aisyah-nexora",
+      "name": "AISYAH / Nexora",
+      "category": "ai-system",
+      "status": "development",
+      "description": "AI assistant and humanoid robotics research project."
+    },
+    {
+      "id": "lumora",
+      "name": "Lumóra",
+      "category": "brand",
+      "status": "active",
+      "description": "Aromatherapy candle product brand."
+    }
+  ]
+}
