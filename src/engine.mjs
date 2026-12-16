@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import { DATASETS, getDataset } from "./datasets.mjs";
@@ -13,8 +15,8 @@ let schemaCache;
 async function loadSchemas() {
   if (schemaCache) return schemaCache;
   const [collection, configurations] = await Promise.all([
-    fetch(new URL("../schemas/collection.schema.json", import.meta.url)).then((r) => r.json()),
-    fetch(new URL("../schemas/configurations.schema.json", import.meta.url)).then((r) => r.json())
+    readFile(new URL("../schemas/collection.schema.json", import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL("../schemas/configurations.schema.json", import.meta.url), "utf8").then(JSON.parse)
   ]);
   schemaCache = {
     collection: ajv.compile(collection),
@@ -40,7 +42,9 @@ async function githubRequest(url, options = {}) {
     throw error;
   }
   const response = await fetch(url, { ...options, headers: { ...githubHeaders(token), ...options.headers } });
-  const body = await response.json().catch(() => ({}));
+  const text = await response.text();
+  let body;
+  try { body = text ? JSON.parse(text) : {}; } catch { body = text; }
   if (!response.ok) {
     const error = new Error(body.message || `GitHub API returned ${response.status}`);
     error.statusCode = response.status === 409 || response.status === 422 ? 409 : 502;
@@ -63,8 +67,8 @@ export async function validateDataset(id, value) {
 export async function readDataset(id) {
   const definition = getDataset(id);
   const url = `${API}/repos/${OWNER}/${REPO}/contents/${definition.path}?ref=${encodeURIComponent(BRANCH)}`;
-  const result = await githubRequest(url, { method: "GET", headers: { Accept: "application/vnd.github.raw+json" } });
-  const raw = typeof result === "string" ? result : Buffer.from(result.content || "", "base64").toString("utf8");
+  const result = await githubRequest(url, { method: "GET" });
+  const raw = Buffer.from(result.content || "", "base64").toString("utf8");
   let data;
   try { data = JSON.parse(raw); } catch {
     const error = new Error("Stored dataset contains invalid JSON.");
