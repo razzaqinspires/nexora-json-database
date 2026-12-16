@@ -168,7 +168,19 @@ npm run validate
 
 The validation command checks that each registered data file parses as JSON and conforms to its matching schema. GitHub Actions runs the same check for pushes and pull requests.
 
-## 08 · API engine\n\nA minimal Node.js HTTP adapter is available in `src/`. It exposes `GET /health`, `GET /v1/datasets`, `GET /v1/datasets/:id`, and authenticated `PUT /v1/datasets/:id`. Writes are restricted to a fixed dataset allowlist, require the current Git blob SHA to prevent stale overwrites, enforce a 256 KB body limit, and validate against JSON Schema before creating a GitHub commit. See [docs/API.md](docs/API.md) and [docs/OPERATIONS.md](docs/OPERATIONS.md).\n\nThe API is source code only until deployed and configured with server-side `GITHUB_TOKEN` and `NEXORA_WRITE_KEY` secrets. No live API endpoint is claimed.\n\n## 09 · Versioning & recovery
+## 08 · API engine
+
+A minimal Node.js HTTP adapter is available in `src/`. It exposes `GET /health`, `GET /v1/datasets`, `GET /v1/datasets/:id`, and authenticated `PUT /v1/datasets/:id`. Writes are restricted to a fixed dataset allowlist, require the current Git blob SHA to prevent stale overwrites, enforce a 256 KB body limit, and validate against JSON Schema before creating a GitHub commit. See [docs/API.md](docs/API.md) and [docs/OPERATIONS.md](docs/OPERATIONS.md).
+
+## 09 · Hosting platform — Vercel
+
+**Hosting target: Vercel.** This project is intended to use Vercel for the API and dashboard hosting workflow. Railway is not part of the Nexora JSON Database deployment architecture. The similarly named `rise-crystals` service is unrelated and must not be used for this repository.
+
+The Vercel account currently contains a separate project named `nexora-cloud`, linked to the `nexora-cloud` repository. That project is not the deployment for `nexora-json-database`. The exact repository `razzaqinspires/nexora-json-database` was not found among the connected Vercel Git projects during the latest verification. Therefore, no production URL or live API endpoint is published here yet.
+
+Before production integration, connect this repository to its own Vercel project, implement/verify the Vercel-compatible function entry points, configure server-only `GITHUB_TOKEN` and `NEXORA_WRITE_KEY` environment variables, and verify `/api/health` plus dataset read/write routes. Do not copy secrets into GitHub or browser code.
+
+## 09 · Versioning & recovery
 
 Git is the version history for this repository. Every commit records a change set; use GitHub's commit history to inspect or compare revisions. To recover a previous dataset, restore the file from a known-good commit and submit a new commit. This preserves the audit trail rather than rewriting history.
 
