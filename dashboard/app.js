@@ -13,7 +13,7 @@ const $ = (id) => document.getElementById(id);
 let active = null;
 let currentData = null;
 let currentSha = null;
-let apiBase = "";
+let apiBase = "https://nexora-json-database-razzaqinspires-projects.vercel.app/api";
 let toastTimer;
 
 function toast(message) {
