@@ -14,7 +14,7 @@
 
 ---
 
-> **Project status — foundation release.** This repository is a public, Git-backed store for deliberately public, low-sensitivity JSON records. It is not a transactional database, authentication provider, secret vault, or private user-data store.
+> **Project status — foundation release.** This repository is a public, Git-backed store for public JSON records plus a narrowly scoped encrypted private-vault dataset. The private vault accepts ciphertext envelopes only; it is not a plaintext secret store or a transactional relational database.
 
 ## 01 · Overview
 
@@ -125,7 +125,7 @@ Use stable, lowercase identifiers. Prefer ISO 8601 UTC timestamps. Keep public d
 | Public members | `data/library/public-members.json` | Opt-in public profile fields only |
 | Public posts | `data/library/posts.json` | Public posts intended for publication |
 | Nexora services | `data/nexora/services.json` | Public service catalogue |
-| Nexora configurations | `data/nexora/configurations.json` | Non-secret feature flags and public settings |
+| Nexora configurations | `data/nexora/configurations.json` | Non-secret feature flags and public settings |\n| Nexora private vault | `data/nexora/private-vault.json` | AES-256-GCM ciphertext envelopes only; plaintext is rejected by a dedicated schema |
 | Portfolio | `data/razzaq-ventures/portfolio.json` | Public brands, products, and portfolio entries |
 
 ## 05 · Rules for data safety
@@ -136,7 +136,7 @@ Because this repository is public, every committed file must be treated as perma
 
 **Public member records must be opt-in.** Include only fields the person has explicitly agreed to publish. Do not use this repository as the source of truth for account identity, login, authorization, private profiles, or user sessions.
 
-If private or regulated data is required, use a separate private datastore with access controls and backups. Removing a value from the latest commit does not erase it from Git history or existing clones.
+For the `nexora-private-vault` dataset, each record must be encrypted with AES-256-GCM before it reaches this repository. The 32-byte encryption key must remain outside GitHub, in a server-side secret manager. The schema rejects plaintext member fields and stores only opaque IDs, algorithm/version, IV, ciphertext, authentication tag, and timestamps. Key loss makes ciphertext unreadable; removing a record from the latest commit does not erase prior ciphertext from Git history. This is a low-volume Git-backed document store, not a high-throughput transactional database.
 
 ## 06 · Change lifecycle
 
