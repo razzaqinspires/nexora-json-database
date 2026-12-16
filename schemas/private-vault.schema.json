@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/razzaqinspires/nexora-json-database/schemas/private-vault.schema.json",
+  "title": "Encrypted private vault collection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "updated_at", "items"],
+  "properties": {
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "algorithm", "key_version", "iv", "ciphertext", "auth_tag", "created_at", "updated_at"],
+        "properties": {
+          "id": { "type": "string", "minLength": 16, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+          "algorithm": { "const": "aes-256-gcm" },
+          "key_version": { "type": "integer", "minimum": 1 },
+          "iv": { "type": "string", "pattern": "^[A-Za-z0-9_-]{16}$" },
+          "ciphertext": { "type": "string", "minLength": 1, "maxLength": 262144 },
+          "auth_tag": { "type": "string", "pattern": "^[A-Za-z0-9_-]{22}$" },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  }
+}
