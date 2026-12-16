@@ -56,7 +56,8 @@ export async function handleApi(req, res, forcedPath) {
     if (req.method === "GET" && (pathname === "/v1/datasets" || pathname === "/api/v1/datasets")) {
       return send(res, 200, { items: listDatasets() });
     }
-    const match = pathname.match(/^(?:\\/api)?\\/v1\\/datasets\\/([a-z0-9-]+)$/);
+    const routePath = pathname.startsWith("/api/") ? pathname.slice(4) : pathname;
+    const match = routePath.match(/^\/v1\/datasets\/([a-z0-9-]+)$/);
     if (match && req.method === "GET") return send(res, 200, await readDataset(match[1]));
     if (match && req.method === "PUT") {
       if (!authorized(req)) return send(res, 401, { error: "Unauthorized" });
