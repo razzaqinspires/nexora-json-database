@@ -171,13 +171,13 @@ npm run validate
 
 The validation command checks that each registered data file parses as JSON and conforms to its matching schema. GitHub Actions runs the same check for pushes and pull requests.
 
-## 08 · Versioning & recovery
+## 08 · API engine\n\nA minimal Node.js HTTP adapter is available in `src/`. It exposes `GET /health`, `GET /v1/datasets`, `GET /v1/datasets/:id`, and authenticated `PUT /v1/datasets/:id`. Writes are restricted to a fixed dataset allowlist, require the current Git blob SHA to prevent stale overwrites, enforce a 256 KB body limit, and validate against JSON Schema before creating a GitHub commit. See [docs/API.md](docs/API.md) and [docs/OPERATIONS.md](docs/OPERATIONS.md).\n\nThe API is source code only until deployed and configured with server-side `GITHUB_TOKEN` and `NEXORA_WRITE_KEY` secrets. No live API endpoint is claimed.\n\n## 09 · Versioning & recovery
 
 Git is the version history for this repository. Every commit records a change set; use GitHub's commit history to inspect or compare revisions. To recover a previous dataset, restore the file from a known-good commit and submit a new commit. This preserves the audit trail rather than rewriting history.
 
 This is **versioned file storage**, not automatic point-in-time database backup. For additional resilience, schedule repository mirrors or downloadable archives in a separate location and periodically test restoration.
 
-## 09 · Integration pattern
+## 10 · Integration pattern
 
 ![Nexora architecture concept](assets/nexora-architecture.svg)
 
@@ -190,30 +190,30 @@ Recommended integration:
 
 For writes, use a server-side adapter with strict dataset allowlists, schema validation, authorization, rate limiting, optimistic concurrency checks, and audit logging. The adapter should create commits using a narrowly scoped GitHub credential stored only as a server secret.
 
-## 10 · Operational limitations
+## 11 · Operational limitations
 
 GitHub-backed JSON is suitable for small, mostly-read public datasets and low-frequency editorial updates. It is not suitable for high-write workloads, concurrent transactions, complex queries, private user accounts, real-time chat, payment records, or large binary objects. GitHub API rate limits, repository size, commit frequency, and file-size limits must be considered as the project grows.
 
 Do not describe this repository as a production transactional database. It is a **public data repository with Git-based versioning**.
 
-## 11 · Documentation visuals
+## 12 · Documentation visuals
 
 The visual assets in `assets/` are conceptual illustrations of the proposed system. They are not screenshots of a deployed dashboard or proof that every integration is live. Product screenshots should replace or supplement these illustrations only after the corresponding interface exists.
 
 ![Nexora documentation preview concept](assets/nexora-readme-preview.svg)
 
-## 12 · Roadmap
+## 13 · Roadmap
 
 - [x] Establish public repository and domain-based folder layout
 - [x] Define initial JSON datasets and schemas
 - [x] Add local validation utility
 - [x] Add GitHub Actions validation
-- [ ] Implement a secure server-side write adapter
+- [x] Add a secured server-side write adapter source
 - [ ] Add automated scheduled archive export
 - [ ] Add consumer API and integration tests
 - [ ] Publish real application screenshots after UI implementation
 
-## 13 · License & ownership
+## 14 · License & ownership
 
 Unless a separate license file states otherwise, no broad reuse license is granted by this documentation. Add an explicit license before inviting external reuse. Project architecture and branding are maintained as part of the Razzaq Ventures / Nexora Cloud ecosystem.
 
