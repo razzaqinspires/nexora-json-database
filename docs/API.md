@@ -1,6 +1,6 @@
 # Nexora JSON Database API
 
-The Node.js HTTP service is a small server-side adapter over GitHub's Contents API. It is not a public write proxy and must be deployed with server-side secrets only.
+The Node.js HTTP service is a small server-side adapter over GitHub's Contents API. Vercel is the selected hosting platform; Railway is not used. The current `src/server.mjs` entry point supports local Node execution. Production on Vercel requires Vercel-compatible serverless function entry points and route mapping; do not treat this standalone server as a deployed Vercel API.
 
 ## Environment
 
