@@ -1,3 +1,4 @@
+import "dotenv/config";
 import http from "node:http";
 import { timingSafeEqual } from "node:crypto";
 import { listDatasets, readDataset, writeDataset } from "./engine.mjs";
