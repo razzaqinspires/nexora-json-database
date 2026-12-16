@@ -4,6 +4,7 @@ export const DATASETS = Object.freeze({
   "library-posts": { path: "data/library/posts.json", schema: "collection" },
   "nexora-services": { path: "data/nexora/services.json", schema: "collection" },
   "nexora-configurations": { path: "data/nexora/configurations.json", schema: "configurations" },
+  "nexora-private-vault": { path: "data/nexora/private-vault.json", schema: "privateVault" },
   "razzaq-ventures-portfolio": { path: "data/razzaq-ventures/portfolio.json", schema: "collection" }
 });
 
