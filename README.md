@@ -176,7 +176,7 @@ A minimal Node.js HTTP adapter is available in `src/`. It exposes `GET /health`,
 
 **Hosting target: Vercel.** This project is intended to use Vercel for the API and dashboard hosting workflow. Railway is not part of the Nexora JSON Database deployment architecture. The similarly named `rise-crystals` service is unrelated and must not be used for this repository.
 
-The Vercel account currently contains a separate project named `nexora-cloud`, linked to the `nexora-cloud` repository. That project is not the deployment for `nexora-json-database`. The exact repository `razzaqinspires/nexora-json-database` was not found among the connected Vercel Git projects during the latest verification. Therefore, no production URL or live API endpoint is published here yet.
+The separate Vercel project `nexora-cloud` is linked to a different repository and is not this database service. The `nexora-json-database` repository now has its own Vercel project, linked to the matching GitHub repository.
 
 Before production integration, connect this repository to its own Vercel project, implement/verify the Vercel-compatible function entry points, configure server-only `GITHUB_TOKEN` and `NEXORA_WRITE_KEY` environment variables, and verify `/api/health` plus dataset read/write routes. Do not copy secrets into GitHub or browser code.
 
