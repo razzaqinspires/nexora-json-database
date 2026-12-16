@@ -51,7 +51,15 @@ export async function handleApi(req, res, forcedPath) {
       return send(res, 204, {});
     }
     if (req.method === "GET" && (pathname === "/health" || pathname === "/api/health")) {
-      return send(res, 200, { ok: true, service: "nexora-json-database", mode: "public-json-git-storage", platform: "vercel" });
+      const writeReady = Boolean(process.env.GITHUB_TOKEN && process.env.NEXORA_WRITE_KEY);
+      return send(res, writeReady ? 200 : 503, {
+        ok: writeReady,
+        service: "nexora-json-database",
+        mode: "public-json-git-storage",
+        platform: "vercel",
+        writeReady,
+        ...(writeReady ? {} : { action: "Configure server-side GITHUB_TOKEN with repository Contents read/write and NEXORA_WRITE_KEY." })
+      });
     }
     if (req.method === "GET" && (pathname === "/v1/datasets" || pathname === "/api/v1/datasets")) {
       return send(res, 200, { items: listDatasets() });
