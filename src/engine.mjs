@@ -36,12 +36,17 @@ function githubHeaders(token) {
 
 async function githubRequest(url, options = {}) {
   const token = process.env.GITHUB_TOKEN;
-  if (!token) {
-    const error = new Error("GitHub storage is not configured.");
+  const method = String(options.method || "GET").toUpperCase();
+  if (!token && method !== "GET") {
+    const error = new Error("GitHub write storage is not configured.");
     error.statusCode = 503;
     throw error;
   }
-  const response = await fetch(url, { ...options, headers: { ...githubHeaders(token), ...options.headers } });
+  const headers = token ? githubHeaders(token) : {
+    Accept: "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28"
+  };
+  const response = await fetch(url, { ...options, headers: { ...headers, ...options.headers } });
   const text = await response.text();
   let body;
   try { body = text ? JSON.parse(text) : {}; } catch { body = text; }
