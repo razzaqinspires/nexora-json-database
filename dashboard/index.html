@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07101f">
+  <meta name="description" content="Nexora Database Control Center — public JSON data explorer and controlled editor.">
+  <title>Nexora Database Control Center</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">N</span><span><b>NEXORA</b><small>DATABASE CONTROL CENTER</small></span></a>
+    <div class="top-actions"><span class="live-dot"></span><span id="connection-label">PUBLIC REPOSITORY</span><a class="github-link" href="https://github.com/razzaqinspires/nexora-json-database" target="_blank" rel="noreferrer">GITHUB ↗</a></div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div><p class="eyebrow">DATA INFRASTRUCTURE / CONTROL PLANE</p><h1>One data layer.<br><span>Full visibility.</span></h1><p class="hero-copy">Explore versioned public datasets, inspect their structure, and manage controlled updates through the Nexora API.</p></div>
+      <div class="hero-orbit"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="core">NX<br><small>DATA</small></div><i class="node node-one"></i><i class="node node-two"></i><i class="node node-three"></i></div>
+    </section>
+    <section class="metrics">
+      <article class="metric"><span>DATASETS</span><strong id="metric-datasets">—</strong><small>Registered collections</small></article>
+      <article class="metric"><span>REPOSITORY</span><strong id="metric-branch">main</strong><small>Git-backed storage</small></article>
+      <article class="metric"><span>VALIDATION</span><strong id="metric-validation">PENDING</strong><small>Latest local check</small></article>
+      <article class="metric"><span>API STATUS</span><strong id="metric-api">NOT SET</strong><small>Server endpoint</small></article>
+    </section>
+    <section class="workspace">
+      <aside class="sidebar panel">
+        <div class="section-head"><div><p class="eyebrow">EXPLORER</p><h2>Data index</h2></div><span class="count" id="dataset-count">06</span></div>
+        <label class="search"><span>⌕</span><input id="dataset-search" placeholder="Filter datasets…" autocomplete="off"></label>
+        <div id="dataset-list" class="dataset-list"><div class="loading">Loading data index…</div></div>
+        <div class="sidebar-foot"><span class="tiny-dot"></span> PUBLIC DATA ONLY</div>
+      </aside>
+      <section class="content">
+        <div class="toolbar panel">
+          <div><p class="eyebrow">DATASET INSPECTOR</p><h2 id="active-title">Select a dataset</h2><p id="active-path" class="muted">Choose an item from the data index.</p></div>
+          <div class="toolbar-actions"><button id="refresh-btn" class="button secondary">↻ Refresh</button><button id="edit-btn" class="button primary" disabled>Edit JSON</button></div>
+        </div>
+        <div class="detail-grid">
+          <article class="panel data-panel">
+            <div class="panel-heading"><div><p class="eyebrow">DOCUMENT VIEW</p><h3>JSON payload</h3></div><span id="data-badge" class="pill neutral">NO DATA</span></div>
+            <div id="json-view" class="json-view"><div class="empty-state"><div class="empty-icon">{ }</div><b>Awaiting dataset</b><span>Select a collection to inspect its current public payload.</span></div></div>
+            <div class="panel-foot"><span id="updated-at">Updated —</span><button id="copy-btn" class="text-button" disabled>Copy JSON</button></div>
+          </article>
+          <aside class="right-rail">
+            <article class="panel info-panel"><p class="eyebrow">REVISION METADATA</p><h3>Current record</h3><dl><div><dt>Dataset ID</dt><dd id="meta-id">—</dd></div><div><dt>File path</dt><dd id="meta-path">—</dd></div><div><dt>Blob SHA</dt><dd id="meta-sha">—</dd></div><div><dt>Items</dt><dd id="meta-items">—</dd></div></dl></article>
+            <article class="panel info-panel"><p class="eyebrow">CONTROL PLANE</p><h3>API connection</h3><label class="field-label" for="api-url">Base URL</label><input id="api-url" class="field" placeholder="https://your-api.example.com"><button id="save-api" class="button secondary full">Save endpoint</button><p class="hint">Endpoint is kept in this browser only. Write credentials are never saved by this dashboard.</p><div class="api-status" id="api-status"><span class="status-dot"></span> API not configured</div></article>
+            <article class="panel info-panel"><p class="eyebrow">RECENT ACTIVITY</p><h3>Repository history</h3><div id="activity-list" class="activity-list"><span class="muted">Loading commits…</span></div><a class="subtle-link" href="https://github.com/razzaqinspires/nexora-json-database/commits/main" target="_blank" rel="noreferrer">View full history ↗</a></article>
+          </aside>
+        </div>
+      </section>
+    </section>
+    <section class="bottom-grid">
+      <article class="panel notice"><span class="notice-icon">!</span><div><b>Public repository boundary</b><p>Never publish passwords, OTPs, tokens, private contact details, payment data, or personal records. Git history is public and can be cloned.</p></div></article>
+      <article class="panel notice"><span class="notice-icon cyan">⌘</span><div><b>Versioned, not transactional</b><p>Git is suitable for small, mostly-read public datasets. It is not a replacement for a transactional database or private identity store.</p></div></article>
+    </section>
+    <footer><span>NEXORA CLOUD <i>·</i> PUBLIC DATA INFRASTRUCTURE</span><span>CONTROL CENTER <b>v1.0.0</b></span></footer>
+  </main>
+  <dialog id="editor-dialog" class="editor-dialog">
+    <form method="dialog" class="editor-head"><div><p class="eyebrow">CONTROLLED WRITE</p><h2>Edit dataset JSON</h2><p id="editor-file" class="muted"></p></div><button class="icon-button" value="cancel" aria-label="Close">×</button></form>
+    <div class="editor-body"><div class="write-warning">Changes are committed to the public GitHub repository. Review every field before saving.</div><label class="field-label" for="write-key">Nexora write key (used in memory only)</label><input id="write-key" class="field" type="password" autocomplete="off" placeholder="Bearer key"><label class="field-label" for="json-editor">JSON document</label><textarea id="json-editor" spellcheck="false"></textarea><div id="editor-error" class="editor-error"></div></div>
+    <div class="editor-actions"><button id="validate-btn" class="button secondary">Validate JSON</button><button id="commit-btn" class="button primary">Validate & commit</button></div>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
