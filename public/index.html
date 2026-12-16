@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Nexora JSON Database — a Git-backed JSON data service with schema validation, version history, and encrypted private-vault support.">
+  <title>Nexora JSON Database — Service Console</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080d18;--panel:#101827;--panel2:#0d1523;--line:#263449;--muted:#91a0b5;--text:#edf3fb;--cyan:#74d5e8;--green:#63d6a2;--amber:#f0c477;--red:#ff8585}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#18314a 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+    header{padding:26px 0;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:13px}.mark{width:42px;height:42px;border:1px solid #5bc3d566;border-radius:13px;display:grid;place-items:center;color:var(--cyan);font-weight:800;letter-spacing:-2px;background:#17304480}.brand strong{display:block;font-size:14px;letter-spacing:.13em}.brand span{display:block;color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+    .hero{padding:76px 0 46px;max-width:790px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.04;letter-spacing:-.055em;margin:16px 0 20px}.hero p{color:#aab8ca;font-size:17px;max-width:690px;margin:0}
+    .statusbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:30px}.status{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:#0d1725;color:#c9d7e8;font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px currentColor}.dot.ok{background:var(--green)}.dot.bad{background:var(--red)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:10px 0 46px}.card{background:linear-gradient(145deg,#121e2e,#0d1522);border:1px solid var(--line);border-radius:16px;padding:21px;min-height:150px}.card small{color:var(--muted);text-transform:uppercase;letter-spacing:.13em;font-size:10px;font-weight:700}.card h2{font-size:18px;margin:12px 0 7px}.card p{color:#9eacc0;font-size:13px;margin:0}
+    .section{border-top:1px solid #ffffff16;padding:30px 0}.section h2{font-size:19px;margin:0 0 6px}.section>p{color:var(--muted);margin:0 0 20px;font-size:13px}.routes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.route{display:flex;justify-content:space-between;gap:15px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:14px 16px}.route code{font-size:12px;color:#d9e6f6}.method{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--green);margin-right:10px}.method.put{color:var(--amber)}.route span:last-child{color:var(--muted);font-size:11px;white-space:nowrap}
+    .note{border:1px solid #4b7691;background:#102336;border-radius:13px;padding:17px 19px;color:#b6c8da;font-size:13px;margin:22px 0 40px}.note strong{color:#e5f4ff}footer{border-top:1px solid #ffffff16;padding:24px 0 38px;color:#78899f;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:700px){.hero{padding-top:52px}.grid{grid-template-columns:1fr}.routes{grid-template-columns:1fr}.route{align-items:flex-start}.route span:last-child{white-space:normal;text-align:right}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap brand"><div class="mark">NX</div><div><strong>NEXORA JSON DATABASE</strong><span>Git-backed data infrastructure</span></div></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Razzaq Ventures · Infrastructure Service</div>
+      <h1>Structured data.<br>Versioned by design.</h1>
+      <p>A lightweight JSON data service backed by GitHub. Schema validation, controlled server-side writes, revision history, and encrypted private-vault envelopes for trusted applications in the Nexora ecosystem.</p>
+      <div class="statusbar">
+        <div class="status"><i class="dot" id="health-dot"></i><span id="health-label">Checking service status…</span></div>
+        <div class="status">API version 1 · HTTPS</div>
+        <div class="status">Storage: GitHub Contents API</div>
+      </div>
+    </section>
+    <section class="grid" aria-label="Service capabilities">
+      <article class="card"><small>01 / Data contracts</small><h2>Schema validated</h2><p>Allowlisted datasets are checked against JSON Schema before accepted writes.</p></article>
+      <article class="card"><small>02 / Revision control</small><h2>Git version history</h2><p>Accepted changes create repository commits with traceable revisions and recovery history.</p></article>
+      <article class="card"><small>03 / Private records</small><h2>Encrypted vault</h2><p>Private-vault records accept ciphertext envelopes only. Encryption happens in the trusted application layer.</p></article>
+    </section>
+    <section class="section">
+      <h2>API endpoints</h2>
+      <p>Use these service routes from trusted server-side applications. Write credentials must never be exposed to browsers or mobile clients.</p>
+      <div class="routes">
+        <a class="route" href="/api/health"><div><span class="method">GET</span><code>/api/health</code></div><span>Readiness</span></a>
+        <a class="route" href="/api/v1/datasets"><div><span class="method">GET</span><code>/api/v1/datasets</code></div><span>Dataset index</span></a>
+        <a class="route" href="/api/v1/datasets/nexora-private-vault"><div><span class="method">GET</span><code>/api/v1/datasets/:id</code></div><span>Read dataset</span></a>
+        <div class="route"><div><span class="method put">PUT</span><code>/api/v1/datasets/:id</code></div><span>Authenticated write</span></div>
+      </div>
+    </section>
+    <div class="note"><strong>Security boundary.</strong> This service is a low-volume Git-backed document store, not a relational or transactional database. Never commit plaintext passwords, OTPs, sessions, API keys, personal data, or other secrets. Keep GitHub and write credentials exclusively in server-side environment variables.</div>
+  </main>
+  <footer class="wrap"><span>© <span id="year"></span> Nexora JSON Database · A Razzaq Ventures project</span><span><a href="https://github.com/razzaqinspires/nexora-json-database">Source repository</a> · <a href="https://github.com/razzaqinspires/nexora-json-database/blob/main/docs/API.md">API documentation</a></span></footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    fetch("/api/health", { headers: { accept: "application/json" }, cache: "no-store" })
+      .then(async response => {
+        const data = await response.json();
+        if (!response.ok || data.writeReady !== true) throw new Error("Service is reachable; write readiness is unavailable.");
+        document.getElementById("health-dot").className = "dot ok";
+        document.getElementById("health-label").textContent = "Operational · write-ready";
+      })
+      .catch(() => {
+        document.getElementById("health-dot").className = "dot bad";
+        document.getElementById("health-label").textContent = "Health check unavailable";
+      });
+  </script>
+</body>
+</html>
