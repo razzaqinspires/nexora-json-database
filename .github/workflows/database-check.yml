@@ -39,3 +39,5 @@ jobs:
         run: npm install
       - name: Validate database
         run: npm run validate
+      - name: Run tests
+        run: npm test
