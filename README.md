@@ -56,31 +56,28 @@ flowchart LR
 
 ```text
 nexora-json-database/
+├── .github/workflows/database-check.yml
+├── assets/
+│   ├── nexora-data-flow.svg
+│   ├── nexora-architecture.svg
+│   └── nexora-readme-preview.svg
 ├── data/
 │   ├── library/
-│   │   ├── projects.json
-│   │   ├── public-members.json
-│   │   └── posts.json
 │   ├── nexora/
-│   │   ├── services.json
-│   │   └── configurations.json
 │   └── razzaq-ventures/
-│       └── portfolio.json
+├── docs/
+│   ├── API.md
+│   └── OPERATIONS.md
 ├── schemas/
-│   ├── project.schema.json
-│   ├── public-member.schema.json
-│   ├── post.schema.json
-│   ├── service.schema.json
-│   └── portfolio.schema.json
-├── scripts/
-│   ├── validate-database.mjs
-│   └── sync-github.mjs
-├── assets/
-│   ├── nexora-data-flow.png
-│   ├── nexora-architecture.png
-│   └── nexora-readme-preview.png
-├── .github/workflows/
-│   └── database-check.yml
+│   ├── collection.schema.json
+│   └── configurations.schema.json
+├── scripts/validate-database.mjs
+├── src/
+│   ├── datasets.mjs
+│   ├── engine.mjs
+│   └── server.mjs
+├── test/datasets.test.mjs
+├── .env.example
 ├── .gitignore
 ├── package.json
 ├── CHANGELOG.md
