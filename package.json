@@ -1,0 +1,18 @@
+{
+  "name": "nexora-json-database",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Public, schema-validated JSON datasets with Git-based versioning.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "validate": "node scripts/validate-database.mjs",
+    "validate:strict": "node scripts/validate-database.mjs --strict"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}
