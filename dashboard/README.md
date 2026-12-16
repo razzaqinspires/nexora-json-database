@@ -20,7 +20,7 @@ Serve the repository root with any static HTTP server, then open `/dashboard/`. 
 npx serve .
 ```
 
-The dashboard reads public files and commit history from GitHub's public API. Writes require the separate Nexora API to be deployed and configured with `GITHUB_TOKEN` and `NEXORA_WRITE_KEY`.
+The dashboard reads public files and commit history from GitHub's public API. Writes require the Nexora API to be deployed on Vercel and configured with server-only `GITHUB_TOKEN` and `NEXORA_WRITE_KEY`. Railway is not part of this deployment. The exact `nexora-json-database` repository still needs its own Vercel project connection; do not assume the separate `nexora-cloud` project is the API host.
 
 ## Publish
 
