@@ -13,8 +13,6 @@ for (const file of schemaFiles) {
   const schema = JSON.parse(await readFile(path.join(schemaDir, file), "utf8"));
   schemas.set(file, schema);
 }
-const shared = schemas.get("collection.schema.json");
-const configSchema = schemas.get("configurations.schema.json");
 const dataFiles = [];
 async function walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -29,7 +27,13 @@ for (const file of dataFiles) {
   const relative = path.relative(root, file).split(path.sep).join("/");
   try {
     const document = JSON.parse(await readFile(file, "utf8"));
-    const schema = relative.endsWith("configurations.json") ? configSchema : shared;
+    const schemaFile = relative.endsWith("configurations.json")
+      ? "configurations.schema.json"
+      : relative.endsWith("private-vault.json")
+        ? "private-vault.schema.json"
+        : "collection.schema.json";
+    const schema = schemas.get(schemaFile);
+    if (!schema) throw new Error(`Missing schema: ${schemaFile}`);
     const validate = ajv.compile(schema);
     if (!validate(document)) {
       failed = true;
