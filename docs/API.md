@@ -1,40 +1,35 @@
 # Nexora JSON Database API
 
-The Node.js HTTP service is a small server-side adapter over GitHub's Contents API. Vercel is the selected hosting platform; Railway is not used. The current `src/server.mjs` entry point supports local Node execution. Production on Vercel requires Vercel-compatible serverless function entry points and route mapping; do not treat this standalone server as a deployed Vercel API.
+The Node.js HTTP service is deployed on Vercel and uses GitHub's Contents API as versioned storage. It serves public datasets for read access and accepts authenticated writes from trusted server-side callers.
 
 ## Environment
 
-Copy `.env.example` into your private deployment environment and set:
-- `GITHUB_TOKEN`: fine-grained GitHub token limited to this repository with Contents read/write permission.
-- `NEXORA_WRITE_KEY`: high-entropy API key used by trusted callers.
-- `GITHUB_REPOSITORY_OWNER`, `GITHUB_REPOSITORY_NAME`, `GITHUB_BRANCH`: optional repository target overrides.
+Configure these values in the database Vercel project:
+- GITHUB_TOKEN: fine-grained token restricted to this repository with Contents read/write.
+- NEXORA_WRITE_KEY: high-entropy server-to-server write credential.
+- GITHUB_REPOSITORY_OWNER=razzaqinspires
+- GITHUB_REPOSITORY_NAME=nexora-json-database
+- GITHUB_BRANCH=main in Production. Preview deployments may use a feature branch.
 
-Never commit a real `.env` file or expose either credential in browser/mobile applications.
+Never ship either credential to browser or mobile clients.
 
 ## Routes
 
-- `GET /health` — process health.
-- `GET /v1/datasets` — allowlisted dataset IDs and paths.
-- `GET /v1/datasets/:id` — retrieve the current public JSON and blob SHA.
-- `PUT /v1/datasets/:id` — validate and commit a replacement dataset.
+- GET /api/health — readiness. Returns 200 only when GitHub write access and NEXORA_WRITE_KEY are configured.
+- GET /api/v1/datasets — allowlisted dataset IDs, paths, and confidentiality labels.
+- GET /api/v1/datasets/:id — retrieve the current JSON and blob SHA.
+- PUT /api/v1/datasets/:id — validate and commit a replacement dataset.
 
 ### Write request
 
-Requires `Authorization: Bearer <NEXORA_WRITE_KEY>`.
+Requires Authorization: Bearer <NEXORA_WRITE_KEY>.
 
-```json
-{
-  "expectedSha": "current-content-blob-sha",
-  "data": {
-    "version": "1.0.0",
-    "updated_at": "2026-12-16T00:00:00.000Z",
-    "items": []
-  }
-}
-```
+The body must include expectedSha (the current content blob SHA) and data. The SHA is mandatory to prevent a stale client from silently overwriting a newer revision. Successful writes create a Git commit; schema errors return 422 and concurrent revision conflicts return 409.
 
-The `expectedSha` is mandatory. It prevents a client with a stale copy from silently overwriting a newer revision. A successful write creates a Git commit; validation errors return 422.
+## Private vault
+
+The nexora-private-vault dataset accepts only encrypted envelopes validated by schemas/private-vault.schema.json. The application must encrypt every record with AES-256-GCM before write. The encryption key does not belong in this repository or the database service. Never put plaintext identity, credentials, session tokens, OTP codes, or personal information in this dataset.
 
 ## Operational controls
 
-The initial service enforces a 256 KB request-body limit, an in-memory per-IP write limit, a fixed dataset allowlist, schema validation, and no-store response headers. Deploy behind HTTPS and an appropriate reverse proxy. The in-memory rate limiter is per-process and resets on restart; production deployments with multiple instances should add a shared rate-limit store and request audit logs.
+The API enforces a bounded 900 KB request body, a per-IP write rate limit, a fixed dataset allowlist, schema validation, optimistic SHA updates, and no-store response headers. The Nexora Cloud adapter caps the serialized private vault document at 700 KB and retries SHA conflicts a bounded number of times. This is low-volume Git-backed storage, not a transactional database or object store.
