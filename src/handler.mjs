@@ -1,7 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { listDatasets, readDataset, writeDataset } from "./engine.mjs";
 
-const MAX_BODY = 256 * 1024;
+const MAX_BODY = 900 * 1024;
 const WINDOW_MS = 60_000;
 const MAX_WRITES_PER_WINDOW = 12;
 const writes = new Map();
@@ -35,7 +35,7 @@ async function body(req) {
   let size = 0;
   for await (const chunk of req) {
     size += chunk.length;
-    if (size > MAX_BODY) { const error = new Error("Request body exceeds 256 KB."); error.statusCode = 413; throw error; }
+    if (size > MAX_BODY) { const error = new Error("Request body exceeds 900 KB."); error.statusCode = 413; throw error; }
     chunks.push(chunk);
   }
   try { return JSON.parse(Buffer.concat(chunks).toString("utf8")); }

@@ -1,5 +1,4 @@
 import { readFile } from "node:fs/promises";
-import path from "node:path";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import { DATASETS, getDataset } from "./datasets.mjs";
@@ -14,13 +13,15 @@ addFormats(ajv);
 let schemaCache;
 async function loadSchemas() {
   if (schemaCache) return schemaCache;
-  const [collection, configurations] = await Promise.all([
+  const [collection, configurations, privateVault] = await Promise.all([
     readFile(new URL("../schemas/collection.schema.json", import.meta.url), "utf8").then(JSON.parse),
-    readFile(new URL("../schemas/configurations.schema.json", import.meta.url), "utf8").then(JSON.parse)
+    readFile(new URL("../schemas/configurations.schema.json", import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL("../schemas/private-vault.schema.json", import.meta.url), "utf8").then(JSON.parse)
   ]);
   schemaCache = {
     collection: ajv.compile(collection),
-    configurations: ajv.compile(configurations)
+    configurations: ajv.compile(configurations),
+    privateVault: ajv.compile(privateVault)
   };
   return schemaCache;
 }
@@ -62,6 +63,7 @@ export async function validateDataset(id, value) {
   const definition = getDataset(id);
   const schemas = await loadSchemas();
   const validate = schemas[definition.schema];
+  if (!validate) throw new Error(`No schema registered for dataset: ${id}`);
   const valid = validate(value);
   return {
     valid,
@@ -102,7 +104,7 @@ export async function writeDataset(id, data, expectedSha) {
     method: "PUT",
     body: JSON.stringify({
       message: `data(${id}): update dataset`,
-      content: Buffer.from(JSON.stringify(data, null, 2) + "\n").toString("base64"),
+      content: Buffer.from(JSON.stringify(data, null, 2) + "\\n").toString("base64"),
       sha: expectedSha,
       branch: BRANCH
     })
@@ -111,5 +113,10 @@ export async function writeDataset(id, data, expectedSha) {
 }
 
 export function listDatasets() {
-  return Object.entries(DATASETS).map(([id, value]) => ({ id, path: value.path, schema: value.schema }));
+  return Object.entries(DATASETS).map(([id, value]) => ({
+    id,
+    path: value.path,
+    schema: value.schema,
+    confidentiality: id === "nexora-private-vault" ? "encrypted-payload-only" : "public"
+  }));
 }
