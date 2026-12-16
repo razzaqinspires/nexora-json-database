@@ -1,0 +1,18 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-12-16T00:00:00.000Z",
+  "items": [
+    {
+      "id": "xarvionex",
+      "name": "XARVIONEX",
+      "category": "technology",
+      "status": "planned"
+    },
+    {
+      "id": "lumora",
+      "name": "Lumóra",
+      "category": "consumer-brand",
+      "status": "active"
+    }
+  ]
+}
