@@ -199,7 +199,11 @@ The visual assets in `assets/` are conceptual illustrations of the proposed syst
 
 ![Nexora documentation preview concept](assets/nexora-readme-preview.svg)
 
-## 13 · Roadmap
+## 13 · Database Control Center
+
+A static administration interface is available in [`dashboard/`](dashboard/). It provides a public dataset explorer, JSON viewer, revision metadata, recent commit activity, and an editor that submits writes through the authenticated server API. The dashboard never receives the GitHub repository token. See [dashboard setup](dashboard/README.md). It is source code and is not yet deployed as a public website.
+
+## 14 · Roadmap
 
 - [x] Establish public repository and domain-based folder layout
 - [x] Define initial JSON datasets and schemas
@@ -208,9 +212,11 @@ The visual assets in `assets/` are conceptual illustrations of the proposed syst
 - [x] Add a secured server-side write adapter source
 - [ ] Add automated scheduled archive export
 - [ ] Add consumer API and integration tests
+- [x] Build the initial Database Control Center interface
+- [ ] Deploy the Control Center to GitHub Pages or another static host
 - [ ] Publish real application screenshots after UI implementation
 
-## 14 · License & ownership
+## 15 · License & ownership
 
 Unless a separate license file states otherwise, no broad reuse license is granted by this documentation. Add an explicit license before inviting external reuse. Project architecture and branding are maintained as part of the Razzaq Ventures / Nexora Cloud ecosystem.
 
